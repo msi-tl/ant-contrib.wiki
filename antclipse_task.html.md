@@ -23,55 +23,48 @@ postfixed by "<b>outpath</b>" and "<b>srcpath</b>" (in the case of the source, y
   <tbody><tr>
     <td>Attribute</td>
     <td>Description</td>
-
     <td>Required</td>
   </tr>
   <tr>
-    <td>*produce*</td>
+    <td>produce</td>
     <td>This parameter tells the task wether to produce a "classpath" or a "fileset" (multiple filesets, as a matter of fact).</td>
     <td>Yes</td>
   </tr>
-
   <tr>
-    <td>*idcontainer*</td>
+    <td>idcontainer</td>
     <td>The refid which will serve to identify the deliverables. When multiple filesets are produces, their refid is a concatenation between this value and something else (usually obtained from a path). Default "antclipse"</td>
     <td>No</td>
   </tr>
   <tr>
-    <td>*includelibs*</td>
-
+    <td>includelibs</td>
     <td>Boolean, whether to include or not the project libraries. Default is true.</td>
     <td>No</td>
   </tr>
   <tr>
-    <td>*includesource*</td>
+    <td>includesource</td>
     <td>Boolean, whether to include or not the project source directories. Default is false.</td>
     <td>No</td>
-
   </tr>
   <tr>
-    <td>*includeoutput*</td>
+    <td>includeoutput</td>
     <td>Boolean, whether to include or not the project output directories. Default is false.</td>
     <td>No</td>
   </tr>
   <tr>
-
-    <td>*verbose*</td>
+    <td>verbose</td>
     <td>Boolean, telling the app to throw some info during each step. Default is false.</td>
     <td>No</td>
   </tr>
   <tr>
-    <td>*includes*</td>
+    <td>includes</td>
     <td>A regexp for files to include. It is taken into account only when producing a classpath, doesn't work on source or output files. It is a real regexp, not a "*" expression.</td>
-
     <td>No</td>
   </tr>
   <tr>
-    <td>*excludes*</td>
+    <td>excludes</td>
     <td>A regexp for files to exclude. It is taken into account only when producing a classpath, doesn't work on source or output files. It is a real regexp, not a "*" expression.</td>
     <td>No</td>
   </tr>
-
 </tbody></table>
 
 ### Parameters specified as nested elements
@@ -88,42 +81,42 @@ None at the moment.
 
 This is a pretty self-explanatory Ant script, just follow the comments.
 
-<pre><span style="color: rgb(127, 0, 85);">&lt;?</span><span style="color: rgb(127, 0, 85);">xml</span> <span style="color: rgb(127, 0, 85);">version</span>="1.0"<span style="color: rgb(127, 0, 85);">?&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">project</span> default=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">compile</span><span style="color: rgb(42, 0, 255);">"</span> name=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">test</span><span style="color: rgb(42, 0, 255);">"</span> basedir=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">.</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">taskdef</span> name=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">antclipse</span><span style="color: rgb(42, 0, 255);">"</span> classname=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">net.sf.antcontrib.antclipse.ClassPathTask</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">/&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">target</span> name=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">make.fs.output</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-	<span style="color: rgb(63, 127, 89);">&lt;!--</span><span style="color: rgb(63, 127, 89);"> creates a fileset including all the files from the output directory, called ecl1-bin if your binary directory is bin/ </span><span style="color: rgb(63, 127, 89);">--&gt;</span>
-	<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85);">antclipse</span> produce=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">fileset</span><span style="color: rgb(42, 0, 255);">"</span> idcontainer=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">ecl1</span><span style="color: rgb(42, 0, 255);">"</span> includeoutput=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">true</span><span style="color: rgb(42, 0, 255);">"</span> includesource=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">false</span><span style="color: rgb(42, 0, 255);">"</span>
-	includelibs=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">false</span><span style="color: rgb(42, 0, 255);">"</span> verbose=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">true</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">/&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;/</span><span style="color: rgb(127, 0, 85); font-weight: bold;">target</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">target</span> name=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">make.fs.sources</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-	<span style="color: rgb(63, 127, 89);">&lt;!--</span><span style="color: rgb(63, 127, 89);"> creates a fileset for each source directory, called ecl2-*source-dir-name*/ </span><span style="color: rgb(63, 127, 89);">--&gt;</span>
-	<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85);">antclipse</span> produce=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">fileset</span><span style="color: rgb(42, 0, 255);">"</span> idcontainer=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">ecl2</span><span style="color: rgb(42, 0, 255);">"</span> includeoutput=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">false</span><span style="color: rgb(42, 0, 255);">"</span> includesource=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">true</span><span style="color: rgb(42, 0, 255);">"</span>
-	includelibs=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">false</span><span style="color: rgb(42, 0, 255);">"</span> verbose=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">true</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">/&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;/</span><span style="color: rgb(127, 0, 85); font-weight: bold;">target</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">target</span> name=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">make.fs.libs</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-	<span style="color: rgb(63, 127, 89);">&lt;!--</span><span style="color: rgb(63, 127, 89);"> creates a fileset sontaining all your project libs called ecl3/ </span><span style="color: rgb(63, 127, 89);">--&gt;</span>
-	<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85);">antclipse</span> produce=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">fileset</span><span style="color: rgb(42, 0, 255);">"</span> idcontainer=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">ecl3</span><span style="color: rgb(42, 0, 255);">"</span> verbose=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">true</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">/&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;/</span><span style="color: rgb(127, 0, 85); font-weight: bold;">target</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">target</span> name=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">make.cp</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-	<span style="color: rgb(63, 127, 89);">&lt;!--</span><span style="color: rgb(63, 127, 89);"> creates a fileset sontaining all your project libs called ecl3/ </span><span style="color: rgb(63, 127, 89);">--&gt;</span>
-	<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85);">antclipse</span> produce=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">classpath</span><span style="color: rgb(42, 0, 255);">"</span> idcontainer=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">eclp</span><span style="color: rgb(42, 0, 255);">"</span> verbose=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">true</span><span style="color: rgb(42, 0, 255);">"</span> includeoutput=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">true</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">/&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;/</span><span style="color: rgb(127, 0, 85); font-weight: bold;">target</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">target</span> name=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">compile</span><span style="color: rgb(42, 0, 255);">"</span> depends=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">make.fs.libs, make.fs.output, make.fs.sources, make.cp</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-    <span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">echo</span> message=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">The output path is $</span><span style="color: rgb(42, 0, 255);">{ecl1outpath}</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">/&gt;</span>
-    <span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">echo</span> message=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">The source path is $</span><span style="color: rgb(42, 0, 255);">{ecl2srcpath}</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">/&gt;</span>
-    <span style="color: rgb(63, 127, 89);">&lt;!--</span><span style="color: rgb(63, 127, 89);"> makes a jar file with the content of the output directory </span><span style="color: rgb(63, 127, 89);">--&gt;</span>
-	<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">zip</span> destfile=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">out.jar</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">&gt;</span><span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">fileset</span> refid=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">ecl1-${</span><span style="color: rgb(42, 0, 255);">ecl1outpath}</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">/&gt;</span><span style="color: rgb(127, 0, 85);">&lt;/</span><span style="color: rgb(127, 0, 85); font-weight: bold;">zip</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-	<span style="color: rgb(63, 127, 89);">&lt;!--</span><span style="color: rgb(63, 127, 89);"> makes a zip file with all your sources (supposing you have only source directory) </span><span style="color: rgb(63, 127, 89);">--&gt;</span>
-	 <span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">zip</span> destfile=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">src.zip</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">&gt;</span><span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">fileset</span> refid=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">ecl2-${</span><span style="color: rgb(42, 0, 255);">ecl2srcpath}</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">/&gt;</span><span style="color: rgb(127, 0, 85);">&lt;/</span><span style="color: rgb(127, 0, 85); font-weight: bold;">zip</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-	<span style="color: rgb(63, 127, 89);">&lt;!--</span><span style="color: rgb(63, 127, 89);"> makes a big zip file with all your project libraries </span><span style="color: rgb(63, 127, 89);">--&gt;</span>
-	 <span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">zip</span> destfile=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">libs.zip</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">&gt;</span><span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">fileset</span> refid=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">ecl3</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">/&gt;</span><span style="color: rgb(127, 0, 85);">&lt;/</span><span style="color: rgb(127, 0, 85); font-weight: bold;">zip</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-	 <span style="color: rgb(63, 127, 89);">&lt;!--</span><span style="color: rgb(63, 127, 89);"> imports the classpath into a property then echoes the property </span><span style="color: rgb(63, 127, 89);">--&gt;</span>
-	 <span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">property</span> name=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">cpcontent</span><span style="color: rgb(42, 0, 255);">"</span> refid=<span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(42, 0, 255);">eclp</span><span style="color: rgb(42, 0, 255);">"</span><span style="color: rgb(127, 0, 85);">/&gt;</span>
-	<span style="color: rgb(127, 0, 85);">&lt;</span><span style="color: rgb(127, 0, 85); font-weight: bold;">echo</span><span style="color: rgb(127, 0, 85);">&gt;</span>The newly created classpath is ${cpcontent}<span style="color: rgb(127, 0, 85);">&lt;/</span><span style="color: rgb(127, 0, 85); font-weight: bold;">echo</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;/</span><span style="color: rgb(127, 0, 85); font-weight: bold;">target</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-<span style="color: rgb(127, 0, 85);">&lt;/</span><span style="color: rgb(127, 0, 85); font-weight: bold;">project</span><span style="color: rgb(127, 0, 85);">&gt;</span>
-</pre>
+
+	<?xml version="1.0"?>
+	<project default="compile" name="test" basedir=".">
+	<taskdef name="antclipse" classname="net.sf.antcontrib.antclipse.ClassPathTask"/>
+	<target name="make.fs.output">
+		<!-- creates a fileset including all the files from the output directory, called ecl1-bin if your binary directory is bin/ -->
+		<antclipse produce="fileset" idcontainer="ecl1" includeoutput="true" includesource="false"
+		includelibs="false" verbose="true"/>
+	</target>
+	<target name="make.fs.sources">
+		<!-- creates a fileset for each source directory, called ecl2-*source-dir-name*/ -->
+		<antclipse produce="fileset" idcontainer="ecl2" includeoutput="false" includesource="true"
+		includelibs="false" verbose="true"/>
+	</target>
+	<target name="make.fs.libs">
+		<!-- creates a fileset sontaining all your project libs called ecl3/ -->
+		<antclipse produce="fileset" idcontainer="ecl3" verbose="true"/>
+	</target>
+	<target name="make.cp">
+		<!-- creates a fileset sontaining all your project libs called ecl3/ -->
+		<antclipse produce="classpath" idcontainer="eclp" verbose="true" includeoutput="true"/>
+	</target>
+	<target name="compile" depends="make.fs.libs, make.fs.output, make.fs.sources, make.cp">
+		<echo message="The output path is ${ecl1outpath}"/>
+		<echo message="The source path is ${ecl2srcpath}"/>
+		<!-- makes a jar file with the content of the output directory -->
+		<zip destfile="out.jar"><fileset refid="ecl1-${ecl1outpath}"/></zip>
+		<!-- makes a zip file with all your sources (supposing you have only source directory) -->
+		 <zip destfile="src.zip"><fileset refid="ecl2-${ecl2srcpath}"/></zip>
+		<!-- makes a big zip file with all your project libraries -->
+		 <zip destfile="libs.zip"><fileset refid="ecl3"/></zip>
+		 <!-- imports the classpath into a property then echoes the property -->
+		 <property name="cpcontent" refid="eclp"/>
+		<echo>The newly created classpath is ${cpcontent}</echo>
+	</target>
+	</project>
 
 - - -
     
