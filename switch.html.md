@@ -30,8 +30,8 @@ Task definition for the ANT task to switch on a particular value.
 ## Parameters specified as nested elements
 
     
-At least one `&lt;case&gt;` or
-    `&lt;default&gt;` is required.
+At least one &lt;case&gt; or
+    &lt;default&gt; is required.
 
     
 ### case
