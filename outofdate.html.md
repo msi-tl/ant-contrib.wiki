@@ -147,11 +147,12 @@ files to corresponding target files.
 	</tr>
 <tbody>
 </table>
+
 ## Attributes specified as nested elements
 
 <b>sourcefiles</b> - The list of files which are source files.
 This element is required.
-  &#13;&#10;  
+<br>
 <b>targetfiles</b> - The list of
 files which are target files. 
 
