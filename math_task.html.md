@@ -1,275 +1,294 @@
+
 <div class="chapter" lang="en">
-
 <div class="titlepage">
-
 <div>
-
 <div>
-
-## <a name="math"></a>Math
-
+<h2 class="title">
+<a name="math">
+</a>
+Math</h2>
 </div>
-
 </div>
-
+<div>
 </div>
+</div>
+<p>
 
-The Math task provides support for all the basic mathematical operations provided by the java.lang.Math and java.lang.StrictMath classed. It supports int, long, float and double data types. Nesting of operations is supported to allow computation of formulas like (6 + (7.25 * 3.9))/(2 * 3 * 3) or calculating the area of a circle given a radius (I'm sure this comes up often in builds controlled by Ant!).
+The Math task provides support for all the basic mathematical operations
+provided by the java.lang.Math and java.lang.StrictMath classed. It supports int, long, float and double data types. Nesting of operations is supported to allow computation of formulas like (6 + (7.25 * 3.9))/(2 * 3 * 3) or calculating the area of a circle given a radius (I'm sure this comes up often in builds controlled by Ant!).
+</p>
+<p>
 
 In addition to the operations provided by the java.lang.Math and java.lang.StrictMath classes, the Math task provides several additional operations: "add", "subtract", "multiply", "divide", and "mod", which duplicate the basic Java mathematical operations "+", "-", "*", "/", and "%", respectively. In fact, either notation can be used, that is, the operation can be set to "add" or "+", depending only on which you feel is more convenient.
+</p>
 
-<div class="table"><a name="N109AE"></a>
+<p>
 
-**Table 11.1. Math Task Attributes**
-
-<table summary="Math Task Attributes" border="1"><colgroup><col> <col> <col> <col></colgroup> 
-
+</p><div class="table">
+<a name="N109AE">
+</a>
+<p class="title">
+<b>
+Table&nbsp;11.1.&nbsp;Math Task Attributes</b>
+</p>
+<table summary="Math Task Attributes" border="1">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
 <thead>
-
 <tr>
-
-<th>Attribute</th>
-
-<th>Description</th>
-
-<th>Default</th>
-
-<th>Required</th>
-
+<th>
+Attribute</th>
+<th>
+Description</th>
+<th>
+Default</th>
+<th>
+Required</th>
 </tr>
-
 </thead>
-
 <tbody>
-
 <tr>
-
-<td>result</td>
-
-<td>The name of the property to hold the result of the operation.</td>
-
-<td>None</td>
-
-<td>Yes</td>
-
+<td>
+result</td>
+<td>
+The name of the property to hold the result of the operation.</td>
+<td>
+None</td>
+<td>
+Yes</td>
 </tr>
-
 <tr>
-
-<td>datatype</td>
-
-<td>Sets the datatype of the calculation. Allowed values are "int", "long", "float", or "double". Optional, if used, will be applied to all numbers in this math operation.</td>
-
-<td>double</td>
-
-<td>No</td>
-
+<td>
+datatype</td>
+<td>
+Sets the datatype of the calculation. Allowed values are
+"int", "long", "float", or "double". Optional, if
+used, will be applied to all numbers in this math operation.</td>
+<td>
+double</td>
+<td>
+No</td>
 </tr>
-
 <tr>
-
-<td>strict</td>
-
-<td>If true, use the methods in the java.lang.StrictMath class.</td>
-
-<td>false</td>
-
-<td>No</td>
-
+<td>
+strict</td>
+<td>
+If true, use the methods in the java.lang.StrictMath class.</td>
+<td>
+false</td>
+<td>
+No</td>
 </tr>
-
 <tr>
-
-<td>operation</td>
-
-<td>If used, any nested Ops will be ignored. This is for convenience for simple calculations.</td>
-
-<td>None</td>
-
-<td>No</td>
-
+<td>
+operation</td>
+<td>
+If used, any nested Ops will be ignored. This is for convenience for simple calculations.</td>
+<td>
+None</td>
+<td>
+No</td>
 </tr>
-
 <tr>
-
-<td>operand1</td>
-
-<td>A number to use with the operation specified in the 'operation' attribute.</td>
-
-<td>None</td>
-
-<td>Depends on the specific operation.</td>
-
+<td>
+operand1</td>
+<td>
+A number to use with the operation specified in the 'operation' attribute.</td>
+<td>
+None</td>
+<td>
+Depends on the specific operation.</td>
 </tr>
-
 <tr>
-
-<td>operand2</td>
-
-<td>A number to use with the operation specified in the 'operation' attribute.</td>
-
-<td>None</td>
-
-<td>Depends on the specific operation.</td>
-
+<td>
+operand2</td>
+<td>
+A number to use with the operation specified in the 'operation' attribute.</td>
+<td>
+None</td>
+<td>
+Depends on the specific operation.</td>
 </tr>
-
 </tbody>
-
 </table>
-
 </div>
+
+<p></p>
+<p>
 
 The 'result' property is reusable.
+</p>
 
-The Math task supports nested "Op" elements. An Op element represents single mathematical operation, such as "min" or "add". As an alternate, if using Ant 1.5+, you can specify the operation in the tag name itself. However, you must use the text name (+,-,/,*,% are not permitted as tag names)`
 
-<pre>  <radians>
-     <num value="90" />
-  </radians>
+The Math task supports nested "Op" elements. An Op element represents single mathematical operation, such as "min" or "add".
+As an alternate, if using Ant 1.5+, you can specify the operation in the tag name itself.  However, you must use the text
+name (+,-,/,*,% are not permitted as tag names)
+
+<pre>  &lt;radians&gt;
+     &lt;num value="90" /&gt;
+  &lt;/radians&gt;
 </pre>
 
-`instead of`
+instead of
 
-<pre>  <op op="radians">
-     <num value="90" />
-  </op>
+<pre> &lt;op op="radians"&gt;
+     &lt;num value="90" /&gt;
+  &lt;/op&gt;
 </pre>
 
-`
 
-<div class="table"><a name="N109FB"></a>
+<p>
 
-**Table 11.2. Op Attributes**
-
-<table summary="Op Attributes" border="1"><colgroup><col> <col> <col> <col></colgroup> 
-
+</p><div class="table">
+<a name="N109FB">
+</a>
+<p class="title">
+<b>
+Table&nbsp;11.2.&nbsp;Op Attributes</b>
+</p>
+<table summary="Op Attributes" border="1">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
 <thead>
-
 <tr>
-
-<th>Attribute</th>
-
-<th>Description</th>
-
-<th>Default</th>
-
-<th>Required</th>
-
+<th>
+Attribute</th>
+<th>
+Description</th>
+<th>
+Default</th>
+<th>
+Required</th>
 </tr>
-
 </thead>
-
 <tbody>
-
 <tr>
-
-<td>op</td>
-
-<td>Set the name of this operation. Allowed values are one of the method names from java.lang.Math or java.lang.StrictMath, or one of "add", "subtract", "multiply", "divide", or "mod" (or "+", "-", "*", "/", or "%", respectively). "toRadians" and "toDegrees" can be represented by "radians" and "degrees", respectively, as a shorthand</td>
-
-<td>None</td>
-
-<td>Yes, if not specified in the tag name.</td>
-
+<td>
+op</td>
+<td>
+Set the name of this operation. Allowed values are
+one of the method names from java.lang.Math or java.lang.StrictMath, or one of
+"add", "subtract", "multiply", "divide", or "mod" (or "+", "-", "*", "/", or "%",
+respectively).  "toRadians" and "toDegrees" can be represented by "radians" and
+"degrees", respectively, as a shorthand</td>
+<td>
+None</td>
+<td>
+Yes, if not specified in the tag name.</td>
+</tr>
+<tr>
+<td>
+datatype</td>
+<td>
+Sets the datatype of this calculation. Allowed values are
+"int", "long", "float", or "double". Optional, default
+is "double". If the parent Math task has a datatype set, this value will be ignored and the datatype specifed in the task will be used.</td>
+<td>
+"int"</td>
+<td>
+No</td>
 </tr>
 
 <tr>
-
-<td>datatype</td>
-
-<td>Sets the datatype of this calculation. Allowed values are "int", "long", "float", or "double". Optional, default is "double". If the parent Math task has a datatype set, this value will be ignored and the datatype specifed in the task will be used.</td>
-
-<td>"int"</td>
-
-<td>No</td>
-
-</tr>
-
-<tr>
-
-<td>arg1, arg2, arg3, arg4, arg5/td></td>
-
-<td>The arguments for this operation. This is a shorthand to avoid having to use nested elements when performing a simple calculation.</td>
-
-<td>None</td>
-
-<td>No. However, these attributes are mutually exclusive with the <op>and <num>subelements.</num></op></td>
-
+<td>
+arg1, arg2, arg3, arg4, arg5/td>
+</td><td>
+The arguments for this operation.  This is a shorthand to avoid having to use nested
+elements when performing a simple calculation.
+</td>
+<td>
+None</td>
+<td>
+No. However, these attributes are mutually exclusive with the <op> and <num> subelements.</num></op></td>
 </tr>
 
 </tbody>
-
 </table>
-
 </div>
 
-The Op element supports nested "Op" elements and nested "Num" elements. A Num represents a number. When an Op is nested in another Op, the result of the Op is treated as a Num. The nested elements can be any combination of Op (short form included as mentioned above) or Num as appropriate for the formula being calculated. Most of the operations provided by java.lang.Math and java.lang.StrictMath operate on one or two numbers. The "+", "-", "*", "/", and "%" operations can task any number of nested numbers.
+<p></p>
+<p>
 
-<div class="table"><a name="N10A23"></a>
+The Op element supports nested "Op" elements and nested "Num" elements. A Num represents a number.
+When an Op is nested in another Op, the result of the Op is treated as a Num. The nested elements
+can be any combination of Op (short form included as mentioned above) or Num as appropriate for the
+formula being calculated. Most of the
+operations provided by java.lang.Math and java.lang.StrictMath operate on one or two numbers.
+The "+", "-", "*", "/", and "%" operations can task any number of nested numbers.
+</p>
+<p>
 
-**Table 11.3. Num Attributes**
-
-<table summary="Num Attributes" border="1"><colgroup><col> <col> <col> <col></colgroup> 
-
+</p><div class="table">
+<a name="N10A23">
+</a>
+<p class="title">
+<b>
+Table&nbsp;11.3.&nbsp;Num Attributes</b>
+</p>
+<table summary="Num Attributes" border="1">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
 <thead>
-
 <tr>
-
-<th>Attribute</th>
-
-<th>Description</th>
-
-<th>Default</th>
-
-<th>Required</th>
-
+<th>
+Attribute</th>
+<th>
+Description</th>
+<th>
+Default</th>
+<th>
+Required</th>
 </tr>
-
 </thead>
-
 <tbody>
-
 <tr>
-
-<td>value</td>
-
-<td>Set the value for this number. Must be able to parse to the datatype set by the parent element or the default datatype set by the task. Two special numbers, pi and e, can be represented by PI and E respectively. ("PI" is the ratio of the diameter of a circle to its radius, "E" is Euler's e, the base for natural logrithms.)</td>
-
-<td>None</td>
-
-<td>Yes</td>
-
+<td>
+value</td>
+<td>
+Set the value for this number. Must be able to parse to the datatype set by the parent element or the default datatype set by the task. Two special numbers, pi and e, can be represented by PI and E respectively. ("PI" is the ratio of the diameter of a circle to its radius, "E" is Euler's e, the base for natural logrithms.)</td>
+<td>
+None</td>
+<td>
+Yes</td>
 </tr>
-
 <tr>
-
-<td>datatype</td>
-
-<td>Sets the datatype of this number. Allowed values are "int", "long", "float", or "double". Optional, default is "double". If the parent Math task has a datatype set, this value will be ignored and the datatype specifed in the task will be used.</td>
-
-<td>double</td>
-
-<td>No</td>
-
+<td>
+datatype</td>
+<td>
+Sets the datatype of this number. Allowed values are
+"int", "long", "float", or "double". Optional, default
+is "double". If the parent Math task has a datatype set, this value will be ignored and the datatype specifed in the task will be used.</td>
+<td>
+double</td>
+<td>
+No</td>
 </tr>
-
 </tbody>
-
 </table>
-
 </div>
+
+<p></p>
+<p>
 
 Some examples:
+</p>
+<p>
 
 <table border="0" bgcolor="#E0E0E0">
-
-<tbody>
-
-<tr>
-
+<tbody><tr>
 <td>
-
 <pre class="programlisting">
 
     <var name="op1" value="12"/>
@@ -359,17 +378,16 @@ Some examples:
     <echo>${sin}</echo>
 
 </pre>
-
 </td>
-
 </tr>
+</tbody></table>
 
-</tbody>
-
-</table>
-
+</p>
 </div>
+    
+- - -
+    
+Copyright © 2003 Ant-Contrib Project. All
+    rights Reserved.
 
-* * *
 
-Copyright © 2003 Ant-Contrib Project. All rights Reserved.
